@@ -1,0 +1,11 @@
+# Arquivos Compilados Java
+bin/
+*.class
+
+# IDE & Editor files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
