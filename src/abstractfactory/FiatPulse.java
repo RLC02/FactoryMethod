@@ -1,7 +1,11 @@
 package abstractfactory;
 
 /**
- * Produto Concreto SUV da família Fiat (Adicionado na PARTE 3).
+ * ============================================================================
+ * [PARTE 3] PATTERN: ABSTRACT FACTORY - NOVO PRODUTO CONCRETO (Concrete Product)
+ * ============================================================================
+ * Representa o veículo SUV da família Fiat, introduzido na Parte 3.
+ * Implementa a interface SUV.
  */
 public class FiatPulse implements SUV {
 

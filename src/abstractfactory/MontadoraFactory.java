@@ -1,31 +1,42 @@
 package abstractfactory;
 
 /**
- * Interface Abstract Factory (MontadoraFactory).
- * Define a família de métodos de criação de veículos (Sedan, Hatch e SUV).
+ * ============================================================================
+ * [PARTE 2 & 3] PATTERN: ABSTRACT FACTORY - FÁBRICA ABSTRATA (Abstract Factory)
+ * ============================================================================
+ * Interface que estabelece o contrato para a criação de uma família de produtos 
+ * veículos relacionados (Sedan, Hatch e SUV).
  * 
- * NOTA REFLEXIVA (PARTE 3):
- * Para adicionar o novo produto SUV, foi necessário alterar esta interface central,
- * adicionando o método `criarSUV()`. Isso reflete o compromisso (trade-off) do padrão
- * Abstract Factory em relação ao Princípio do Aberto/Fechado (OCP):
- * - É FÁCIL adicionar uma nova fábrica/família inteira (ex: ChevroletFactory).
- * - É DIFÍCIL adicionar um novo tipo de produto a todas as famílias existentes,
- *   pois exige alterar a interface da fábrica abstrata e TODAS as fábricas concretas.
+ * ============================================================================
+ * 🚨 REFLEXÃO ARQUITETURAL SOBRE A PARTE 3 (OPEN/CLOSED PRINCIPLE - OCP)
+ * ============================================================================
+ * Quando o mercado exigiu o lançamento do veículo SUV (Parte 3), fomos obrigados a:
+ * 1. Alterar ESTA interface central para incluir o método 'SUV criarSUV()'.
+ * 2. Atualizar TODAS as fábricas concretas que a implementam (FiatFactory e VolksFactory).
+ * 
+ * Lição de Design:
+ * - O padrão Abstract Factory FACILITA a inclusão de NOVAS FÁBRICAS (ex: ChevroletFactory), 
+ *   pois não exige alterar nenhuma interface existente (cumpre o OCP).
+ * - O padrão DIFICULTA a inclusão de NOVOS TIPOS DE PRODUTOS (ex: SUV), pois exige alterar 
+ *   a fábrica abstrata e todas as fábricas concretas (viola temporariamente o OCP).
  */
 public interface MontadoraFactory {
-    
+
     /**
-     * Fabrica um modelo Sedan da montadora correspondente.
+     * Fabrica o produto Sedan correspondente à montadora concreta.
+     * @return Objeto implementando a interface Sedan.
      */
     Sedan criarSedan();
 
     /**
-     * Fabrica um modelo Hatch da montadora correspondente.
+     * Fabrica o produto Hatch correspondente à montadora concreta.
+     * @return Objeto implementando a interface Hatch.
      */
     Hatch criarHatch();
 
     /**
-     * Fabrica um modelo SUV da montadora correspondente (Adicionado na PARTE 3).
+     * Fabrica o produto SUV correspondente à montadora concreta (Adicionado na PARTE 3).
+     * @return Objeto implementando a interface SUV.
      */
     SUV criarSUV();
 }

@@ -1,7 +1,11 @@
 package abstractfactory;
 
 /**
- * Produto Concreto Hatch da família Fiat.
+ * ============================================================================
+ * [PARTE 2] PATTERN: ABSTRACT FACTORY - PRODUTO CONCRETO (Concrete Product)
+ * ============================================================================
+ * Representa o veículo Hatch da família Fiat.
+ * Implementa a interface Hatch.
  */
 public class FiatArgo implements Hatch {
 

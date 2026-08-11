@@ -1,12 +1,17 @@
 package abstractfactory;
 
 /**
- * Interface do Produto Abstrato Sedan (Abstract Product).
- * Representa os veículos da categoria Sedan de qualquer montadora.
+ * ============================================================================
+ * [PARTE 2] PATTERN: ABSTRACT FACTORY - PRODUTO ABSTRATO (Abstract Product)
+ * ============================================================================
+ * Interface que representa a família de produtos do tipo Sedan.
+ * Toda montadora (Fiat, Volkswagen, etc.) que fabricar um modelo Sedan 
+ * implementará esta interface.
  */
 public interface Sedan {
+
     /**
-     * Exibe a capacidade e informações do porta-malas do Sedan.
+     * Exibe informações sobre o porta-malas do veículo Sedan.
      */
     void exibirPortaMalas();
 }

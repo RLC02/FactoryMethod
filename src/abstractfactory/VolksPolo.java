@@ -1,7 +1,11 @@
 package abstractfactory;
 
 /**
- * Produto Concreto Hatch da família Volkswagen.
+ * ============================================================================
+ * [PARTE 2] PATTERN: ABSTRACT FACTORY - PRODUTO CONCRETO (Concrete Product)
+ * ============================================================================
+ * Representa o veículo Hatch da família Volkswagen.
+ * Implementa a interface Hatch.
  */
 public class VolksPolo implements Hatch {
 

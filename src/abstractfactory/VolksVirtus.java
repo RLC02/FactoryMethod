@@ -1,7 +1,11 @@
 package abstractfactory;
 
 /**
- * Produto Concreto Sedan da família Volkswagen.
+ * ============================================================================
+ * [PARTE 2] PATTERN: ABSTRACT FACTORY - PRODUTO CONCRETO (Concrete Product)
+ * ============================================================================
+ * Representa o veículo Sedan da família Volkswagen.
+ * Implementa a interface Sedan.
  */
 public class VolksVirtus implements Sedan {
 
