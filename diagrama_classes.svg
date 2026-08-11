@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 980" width="1400" height="980" style="background-color: #ffffff; font-family: Arial, Helvetica, sans-serif;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1050" width="1400" height="1050" style="background-color: #ffffff; font-family: Arial, Helvetica, sans-serif;">
   <defs>
     <!-- Realization marker (hollow triangle pointing to interface) -->
     <marker id="realization" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto">
@@ -63,11 +63,11 @@
     <text x="10" y="68" font-size="9" fill="#64748b" text-decoration="underline">{static}</text>
   </g>
 
-  <!-- Realizations: Carro & Moto -> Veiculo -->
-  <path d="M 510 220 L 510 180 L 600 180" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
-  <path d="M 890 220 L 890 180 L 800 180" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
+  <!-- Direct Box-to-Box Realizations (Factory Method) -->
+  <path d="M 510 220 L 620 180" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
+  <path d="M 890 220 L 780 180" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
 
-  <!-- Creation: VeiculoFactory -> Carro, Moto -->
+  <!-- Direct Box-to-Box Creation Dependencies (Factory Method) -->
   <path d="M 320 187 L 420 235" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dependency)" />
   <text x="375" y="200" text-anchor="middle" font-size="10" font-style="italic" fill="#2563eb">&lt;&lt;create&gt;&gt;</text>
 
@@ -78,12 +78,12 @@
   <!-- ================================================================= -->
   <!-- PACKAGE 2: ABSTRACT FACTORY -->
   <!-- ================================================================= -->
-  <rect x="30" y="330" width="1340" height="630" rx="8" ry="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)" />
+  <rect x="30" y="330" width="1340" height="690" rx="8" ry="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)" />
   <rect x="30" y="330" width="200" height="26" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5" />
   <text x="40" y="348" font-size="13" font-weight="bold" fill="#334155">PACOTE: abstractfactory</text>
 
-  <!-- Abstract Products Interfaces (Top Row of Package 2) -->
-  <g transform="translate(180, 380)">
+  <!-- ABSTRACT PRODUCT INTERFACES (TOP ROW of Package 2) -->
+  <g transform="translate(140, 380)">
     <rect x="0" y="0" width="200" height="65" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" filter="url(#shadow)"/>
     <rect x="0" y="0" width="200" height="32" rx="4" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.5"/>
     <text x="100" y="16" text-anchor="middle" font-size="11" font-style="italic" fill="#475569">&lt;&lt;interface&gt;&gt;</text>
@@ -101,7 +101,7 @@
     <text x="10" y="52" font-size="12" fill="#0f172a">+ exibirConsumo(): void</text>
   </g>
 
-  <g transform="translate(1020, 380)">
+  <g transform="translate(1060, 380)">
     <rect x="0" y="0" width="200" height="65" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" filter="url(#shadow)"/>
     <rect x="0" y="0" width="200" height="32" rx="4" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.5"/>
     <text x="100" y="16" text-anchor="middle" font-size="11" font-style="italic" fill="#475569">&lt;&lt;interface&gt;&gt;</text>
@@ -110,66 +110,70 @@
     <text x="10" y="52" font-size="12" fill="#0f172a">+ exibirTracao(): void</text>
   </g>
 
-  <!-- Left Side: Fiat Family (Products & Factory) -->
-  <!-- Fiat Products Row -->
-  <g transform="translate(60, 500)">
+  <!-- CONCRETE PRODUCTS - FIAT FAMILY (MIDDLE LEFT) -->
+  <g transform="translate(60, 520)">
     <rect x="0" y="0" width="160" height="60" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" filter="url(#shadow)"/>
     <text x="80" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">FiatCronos</text>
     <line x1="0" y1="28" x2="160" y2="28" stroke="#1e293b" stroke-width="1.5"/>
     <text x="8" y="46" font-size="11" fill="#0f172a">+ exibirPortaMalas(): void</text>
   </g>
 
-  <g transform="translate(240, 500)">
+  <g transform="translate(240, 520)">
     <rect x="0" y="0" width="160" height="60" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" filter="url(#shadow)"/>
     <text x="80" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">FiatArgo</text>
     <line x1="0" y1="28" x2="160" y2="28" stroke="#1e293b" stroke-width="1.5"/>
     <text x="8" y="46" font-size="11" fill="#0f172a">+ exibirConsumo(): void</text>
   </g>
 
-  <g transform="translate(420, 500)">
+  <g transform="translate(420, 520)">
     <rect x="0" y="0" width="160" height="60" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" filter="url(#shadow)"/>
     <text x="80" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">FiatPulse</text>
     <line x1="0" y1="28" x2="160" y2="28" stroke="#1e293b" stroke-width="1.5"/>
     <text x="8" y="46" font-size="11" fill="#0f172a">+ exibirTracao(): void</text>
   </g>
 
-  <!-- Fiat Products Realizations -->
-  <path d="M 140 500 L 140 470 L 280 470 L 280 445" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
-  <path d="M 320 500 L 320 470 L 700 470 L 700 445" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
-  <path d="M 500 500 L 500 470 L 1120 470 L 1120 445" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
 
-
-  <!-- Right Side: Volkswagen Family (Products & Factory) -->
-  <!-- Volks Products Row -->
-  <g transform="translate(820, 500)">
+  <!-- CONCRETE PRODUCTS - VOLKSWAGEN FAMILY (MIDDLE RIGHT) -->
+  <g transform="translate(820, 520)">
     <rect x="0" y="0" width="160" height="60" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" filter="url(#shadow)"/>
     <text x="80" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">VolksVirtus</text>
     <line x1="0" y1="28" x2="160" y2="28" stroke="#1e293b" stroke-width="1.5"/>
     <text x="8" y="46" font-size="11" fill="#0f172a">+ exibirPortaMalas(): void</text>
   </g>
 
-  <g transform="translate(1000, 500)">
+  <g transform="translate(1000, 520)">
     <rect x="0" y="0" width="160" height="60" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" filter="url(#shadow)"/>
     <text x="80" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">VolksPolo</text>
     <line x1="0" y1="28" x2="160" y2="28" stroke="#1e293b" stroke-width="1.5"/>
     <text x="8" y="46" font-size="11" fill="#0f172a">+ exibirConsumo(): void</text>
   </g>
 
-  <g transform="translate(1180, 500)">
+  <g transform="translate(1180, 520)">
     <rect x="0" y="0" width="160" height="60" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" filter="url(#shadow)"/>
     <text x="80" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">VolksTCross</text>
     <line x1="0" y1="28" x2="160" y2="28" stroke="#1e293b" stroke-width="1.5"/>
     <text x="8" y="46" font-size="11" fill="#0f172a">+ exibirTracao(): void</text>
   </g>
 
-  <!-- Volks Products Realizations -->
-  <path d="M 900 500 L 900 470 L 280 470 L 280 445" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
-  <path d="M 1080 500 L 1080 470 L 700 470 L 700 445" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
-  <path d="M 1260 500 L 1260 470 L 1120 470 L 1120 445" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
+  <!-- DIRECT INDIVIDUAL REALIZATIONS TO INTERFACES (NO BUS TRUNKS, NO SHARED LINES) -->
+  <!-- FiatCronos ..|> Sedan -->
+  <path d="M 140 520 L 200 445" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
+  <!-- VolksVirtus ..|> Sedan -->
+  <path d="M 860 520 L 280 445" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
+
+  <!-- FiatArgo ..|> Hatch -->
+  <path d="M 320 520 L 640 445" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
+  <!-- VolksPolo ..|> Hatch -->
+  <path d="M 1040 520 L 740 445" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
+
+  <!-- FiatPulse ..|> SUV -->
+  <path d="M 500 520 L 1100 445" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
+  <!-- VolksTCross ..|> SUV -->
+  <path d="M 1240 520 L 1200 445" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
 
 
-  <!-- Abstract Factory Interface (Center Bottom) -->
-  <g transform="translate(560, 640)">
+  <!-- ABSTRACT FACTORY INTERFACE (BOTTOM CENTER) -->
+  <g transform="translate(560, 680)">
     <rect x="0" y="0" width="280" height="95" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" filter="url(#shadow)"/>
     <rect x="0" y="0" width="280" height="32" rx="4" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.5"/>
     <text x="140" y="16" text-anchor="middle" font-size="11" font-style="italic" fill="#475569">&lt;&lt;interface&gt;&gt;</text>
@@ -180,9 +184,9 @@
     <text x="12" y="80" font-size="11" fill="#0f172a">+ criarSUV(): SUV</text>
   </g>
 
-  <!-- Concrete Factories (Bottom Left & Bottom Right) -->
+  <!-- CONCRETE FACTORIES (BOTTOM LEFT & BOTTOM RIGHT) -->
   <!-- FiatFactory (Bottom Left under Fiat Products) -->
-  <g transform="translate(200, 800)">
+  <g transform="translate(160, 850)">
     <rect x="0" y="0" width="240" height="85" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" filter="url(#shadow)"/>
     <text x="120" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">FiatFactory</text>
     <line x1="0" y1="30" x2="240" y2="30" stroke="#1e293b" stroke-width="1.5"/>
@@ -192,7 +196,7 @@
   </g>
 
   <!-- VolksFactory (Bottom Right under Volks Products) -->
-  <g transform="translate(960, 800)">
+  <g transform="translate(1000, 850)">
     <rect x="0" y="0" width="240" height="85" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" filter="url(#shadow)"/>
     <text x="120" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">VolksFactory</text>
     <line x1="0" y1="30" x2="240" y2="30" stroke="#1e293b" stroke-width="1.5"/>
@@ -201,34 +205,28 @@
     <text x="10" y="76" font-size="11" fill="#0f172a">+ criarSUV(): SUV</text>
   </g>
 
-  <!-- Realizations: Factories -> MontadoraFactory -->
-  <path d="M 320 800 L 320 687 L 560 687" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
-  <path d="M 1080 800 L 1080 687 L 840 687" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
+  <!-- Direct Realizations: Concrete Factories -> MontadoraFactory -->
+  <path d="M 340 850 L 580 775" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
+  <path d="M 1060 850 L 820 775" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#realization)" />
 
-  <!-- Direct Straight Creation Dependencies from FiatFactory (Straight UP to Fiat Products) -->
-  <!-- FiatFactory -> FiatCronos -->
-  <path d="M 240 800 L 140 560" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dependency)" />
-  <text x="175" y="680" font-size="10" font-style="italic" fill="#2563eb">&lt;&lt;create&gt;&gt;</text>
+  <!-- Direct Straight Creation Dependencies from FiatFactory (Straight UP to Fiat Products Box-to-Box) -->
+  <path d="M 220 850 L 140 580" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dependency)" />
+  <text x="165" y="710" font-size="10" font-style="italic" fill="#2563eb">&lt;&lt;create&gt;&gt;</text>
 
-  <!-- FiatFactory -> FiatArgo -->
-  <path d="M 320 800 L 320 560" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dependency)" />
-  <text x="325" y="680" font-size="10" font-style="italic" fill="#2563eb">&lt;&lt;create&gt;&gt;</text>
+  <path d="M 280 850 L 320 580" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dependency)" />
+  <text x="310" y="710" font-size="10" font-style="italic" fill="#2563eb">&lt;&lt;create&gt;&gt;</text>
 
-  <!-- FiatFactory -> FiatPulse -->
-  <path d="M 400 800 L 500 560" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dependency)" />
-  <text x="465" y="680" font-size="10" font-style="italic" fill="#2563eb">&lt;&lt;create&gt;&gt;</text>
+  <path d="M 340 850 L 500 580" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dependency)" />
+  <text x="430" y="710" font-size="10" font-style="italic" fill="#2563eb">&lt;&lt;create&gt;&gt;</text>
 
-  <!-- Direct Straight Creation Dependencies from VolksFactory (Straight UP to Volks Products) -->
-  <!-- VolksFactory -> VolksVirtus -->
-  <path d="M 1000 800 L 900 560" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dependency)" />
-  <text x="935" y="680" font-size="10" font-style="italic" fill="#2563eb">&lt;&lt;create&gt;&gt;</text>
+  <!-- Direct Straight Creation Dependencies from VolksFactory (Straight UP to Volks Products Box-to-Box) -->
+  <path d="M 1040 850 L 900 580" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dependency)" />
+  <text x="960" y="710" font-size="10" font-style="italic" fill="#2563eb">&lt;&lt;create&gt;&gt;</text>
 
-  <!-- VolksFactory -> VolksPolo -->
-  <path d="M 1080 800 L 1080 560" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dependency)" />
-  <text x="1085" y="680" font-size="10" font-style="italic" fill="#2563eb">&lt;&lt;create&gt;&gt;</text>
+  <path d="M 1120 850 L 1080 580" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dependency)" />
+  <text x="1110" y="710" font-size="10" font-style="italic" fill="#2563eb">&lt;&lt;create&gt;&gt;</text>
 
-  <!-- VolksFactory -> VolksTCross -->
-  <path d="M 1160 800 L 1260 560" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dependency)" />
-  <text x="1225" y="680" font-size="10" font-style="italic" fill="#2563eb">&lt;&lt;create&gt;&gt;</text>
+  <path d="M 1200 850 L 1260 580" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#dependency)" />
+  <text x="1240" y="710" font-size="10" font-style="italic" fill="#2563eb">&lt;&lt;create&gt;&gt;</text>
 
 </svg>
