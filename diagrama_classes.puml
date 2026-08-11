@@ -1,84 +1,148 @@
-@startuml Diagrama_de_Classes_Simples
+@startuml Diagrama_de_Classes_UML
 
+' Configurações visuais oficiais UML 2.0
 skinparam style strictuml
 skinparam classAttributeIconSize 0
 skinparam backgroundColor #FFFFFF
 skinparam package {
     BackgroundColor #F8FAFC
-    BorderColor #94A3B8
+    BorderColor #64748B
     FontName Arial
-    FontSize 12
+    FontSize 13
     FontStyle bold
 }
 skinparam class {
     BackgroundColor #FFFFFF
     HeaderBackgroundColor #E2E8F0
-    BorderColor #475569
+    BorderColor #334155
     FontName Arial
-    FontSize 11
+    FontSize 12
 }
 skinparam interface {
     BackgroundColor #F1F5F9
     HeaderBackgroundColor #CBD5E1
-    BorderColor #334155
+    BorderColor #1E293B
     FontName Arial
-    FontSize 11
+    FontSize 12
 }
 
 ' ============================================================================
-' FACTORY METHOD (PARTE 1)
+' PACOTE 1: FACTORY METHOD (PARTE 1)
 ' ============================================================================
 package "factorymethod" {
+
     interface Veiculo <<interface>> {
         + exibirDetalhes() : void
     }
-    class Carro implements Veiculo
-    class Moto implements Veiculo
+
+    class Carro {
+        + exibirDetalhes() : void
+        + toString() : String
+    }
+
+    class Moto {
+        + exibirDetalhes() : void
+        + toString() : String
+    }
 
     class VeiculoFactory {
         + criarVeiculo(tipo : String) : Veiculo {static}
     }
 
+    ' Realização de Interface (Linha tracejada com triângulo vazado apontando para a Interface)
+    Carro ..|> Veiculo
+    Moto ..|> Veiculo
+
+    ' Dependências de Criação (Linha tracejada com seta aberta apontando da Fábrica para o Produto Concreto)
     VeiculoFactory ..> Carro : <<create>>
     VeiculoFactory ..> Moto : <<create>>
 }
 
 ' ============================================================================
-' ABSTRACT FACTORY (PARTE 2 E PARTE 3)
+' PACOTE 2 & 3: ABSTRACT FACTORY (PARTE 2 E PARTE 3)
 ' ============================================================================
 package "abstractfactory" {
-    ' Fábrica Abstrata e Fábricas Concretas
+
+    ' Abstract Products (Interfaces)
+    interface Sedan <<interface>> {
+        + exibirPortaMalas() : void
+    }
+
+    interface Hatch <<interface>> {
+        + exibirConsumo() : void
+    }
+
+    interface SUV <<interface>> {
+        + exibirTracao() : void
+    }
+
+    ' Concrete Products - Família Fiat
+    class FiatCronos {
+        + exibirPortaMalas() : void
+        + toString() : String
+    }
+
+    class FiatArgo {
+        + exibirConsumo() : void
+        + toString() : String
+    }
+
+    class FiatPulse {
+        + exibirTracao() : void
+        + toString() : String
+    }
+
+    ' Realizações da Família Fiat
+    FiatCronos ..|> Sedan
+    FiatArgo ..|> Hatch
+    FiatPulse ..|> SUV
+
+    ' Concrete Products - Família Volkswagen
+    class VolksVirtus {
+        + exibirPortaMalas() : void
+        + toString() : String
+    }
+
+    class VolksPolo {
+        + exibirConsumo() : void
+        + toString() : String
+    }
+
+    class VolksTCross {
+        + exibirTracao() : void
+        + toString() : String
+    }
+
+    ' Realizações da Família Volkswagen
+    VolksVirtus ..|> Sedan
+    VolksPolo ..|> Hatch
+    VolksTCross ..|> SUV
+
+    ' Abstract Factory Interface
     interface MontadoraFactory <<interface>> {
         + criarSedan() : Sedan
         + criarHatch() : Hatch
         + criarSUV() : SUV
     }
 
-    class FiatFactory implements MontadoraFactory
-    class VolksFactory implements MontadoraFactory
-
-    ' Interfaces de Produtos
-    interface Sedan <<interface>> {
-        + exibirPortaMalas() : void
-    }
-    interface Hatch <<interface>> {
-        + exibirConsumo() : void
-    }
-    interface SUV <<interface>> {
-        + exibirTracao() : void
+    ' Concrete Factories
+    class FiatFactory {
+        + criarSedan() : Sedan
+        + criarHatch() : Hatch
+        + criarSUV() : SUV
     }
 
-    ' Produtos Concretos Fiat
-    class FiatCronos implements Sedan
-    class FiatArgo implements Hatch
-    class FiatPulse implements SUV
+    class VolksFactory {
+        + criarSedan() : Sedan
+        + criarHatch() : Hatch
+        + criarSUV() : SUV
+    }
 
-    ' Produtos Concretos Volkswagen
-    class VolksVirtus implements Sedan
-    class VolksPolo implements Hatch
-    class VolksTCross implements SUV
+    ' Realizações das Fábricas Concretas (Fábrica Concreta implementa Fábrica Abstrata)
+    FiatFactory ..|> MontadoraFactory
+    VolksFactory ..|> MontadoraFactory
 
-    ' Relações de Criação (Instanciação)
+    ' Relações de Instanciação/Criação das Fábricas Concretas para seus Produtos Concretos
     FiatFactory ..> FiatCronos : <<create>>
     FiatFactory ..> FiatArgo : <<create>>
     FiatFactory ..> FiatPulse : <<create>>

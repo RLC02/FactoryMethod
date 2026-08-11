@@ -11,7 +11,7 @@ Este repositório contém a implementação prática dos padrões de projeto cri
 4. [Parte 2: Abstract Factory](#-parte-2-abstract-factory)
 5. [Parte 3: O Desafio (Inclusão da Categoria SUV)](#-parte-3-o-desafio-inclusão-da-categoria-suv)
 6. [Análise da Parte 3 (Trade-offs e Princípio Aberto/Fechado - OCP)](#-análise-da-parte-3-trade-offs-e-princípio-abertofechado---ocp)
-7. [Diagrama de Classes UML (Imagem & Código)](#-diagrama-de-classes-uml-imagem--código)
+7. [Diagrama de Classes UML (Conforme Literatura GoF)](#-diagrama-de-classes-uml-conforme-literatura-gof)
 8. [Como Compilar e Executar](#-como-compilar-e-executar)
    - [Interface Gráfica Java Swing](#1-execução-com-interface-gráfica-swing)
    - [Modo Console](#2-execução-via-terminal-console)
@@ -56,7 +56,8 @@ Atividade/
 │   │   └── SwingApp.java          # Aplicação GUI Swing para testes interativos
 │   │
 │   └── Main.java                  # Classe Cliente (Console & Launcher GUI)
-├── diagrama_classes.png           # Imagem do Diagrama de Classes UML
+├── diagrama_classes.png           # Diagrama de Classes UML (Imagem PNG Vatorial)
+├── diagrama_classes.svg           # Diagrama de Classes UML (Vetor SVG)
 ├── diagrama_classes.puml          # Código fonte do Diagrama em Linguagem UML (PlantUML)
 ├── README.md                      # Documentação detalhada e Diagramas de Classe
 └── bin/                           # Arquivos compilados (.class)
@@ -149,99 +150,22 @@ O mercado automobilístico mudou e todas as montadoras passaram a demandar a fab
 
 ---
 
-## 📊 Diagrama de Classes UML (Imagem & Código)
+## 📊 Diagrama de Classes UML (Conforme Literatura GoF)
 
-### 🖼️ Diagrama de Classes (Imagem Oficial)
+O diagrama abaixo foi elaborado em conformidade com as especificações da UML 2.0 e a literatura clássica de Padrões de Projeto (Erich Gamma et al. - GoF):
+
+### 🖼️ Exibição do Diagrama de Classes UML
 
 ![Diagrama de Classes UML](diagrama_classes.png)
 
 ---
 
-### 📝 Código Fonte do Diagrama (Linguagem UML - PlantUML)
+### 📐 Detalhamento dos Relacionamentos UML Utilizados
 
-O arquivo contendo a sintaxe de modelagem UML encontra-se disponível no projeto: [diagrama_classes.puml](file:///c:/Users/guilh/Downloads/Atividade/diagrama_classes.puml).
-
-```plantuml
-@startuml Diagrama_de_Classes_UML
-
-package "factorymethod" {
-    interface Veiculo <<interface>> {
-        + exibirDetalhes() : void
-    }
-    class Carro implements Veiculo {
-        + exibirDetalhes() : void
-    }
-    class Moto implements Veiculo {
-        + exibirDetalhes() : void
-    }
-    class VeiculoFactory {
-        + criarVeiculo(tipo : String) : Veiculo {static}
-    }
-    VeiculoFactory ..> Veiculo : <<instancia>>
-    VeiculoFactory ..> Carro : <<cria>>
-    VeiculoFactory ..> Moto : <<cria>>
-}
-
-package "abstractfactory" {
-    interface Sedan <<interface>> {
-        + exibirPortaMalas() : void
-    }
-    interface Hatch <<interface>> {
-        + exibirConsumo() : void
-    }
-    interface SUV <<interface>> {
-        + exibirTracao() : void
-    }
-
-    class FiatCronos implements Sedan {
-        + exibirPortaMalas() : void
-    }
-    class FiatArgo implements Hatch {
-        + exibirConsumo() : void
-    }
-    class FiatPulse implements SUV {
-        + exibirTracao() : void
-    }
-
-    class VolksVirtus implements Sedan {
-        + exibirPortaMalas() : void
-    }
-    class VolksPolo implements Hatch {
-        + exibirConsumo() : void
-    }
-    class VolksTCross implements SUV {
-        + exibirTracao() : void
-    }
-
-    interface MontadoraFactory <<interface>> {
-        + criarSedan() : Sedan
-        + criarHatch() : Hatch
-        + criarSUV() : SUV
-    }
-
-    class FiatFactory implements MontadoraFactory {
-        + criarSedan() : Sedan
-        + criarHatch() : Hatch
-        + criarSUV() : SUV
-    }
-
-    class VolksFactory implements MontadoraFactory {
-        + criarSedan() : Sedan
-        + criarHatch() : Hatch
-        + criarSUV() : SUV
-    }
-
-    FiatFactory ..> FiatCronos : <<cria>>
-    FiatFactory ..> FiatArgo : <<cria>>
-    FiatFactory ..> FiatPulse : <<cria>>
-
-    VolksFactory ..> VolksVirtus : <<cria>>
-    VolksFactory ..> VolksPolo : <<cria>>
-    VolksFactory ..> VolksTCross : <<cria>>
-}
-
-@enduml
-```
+| Relacionamento UML | Representação Gráfica | Elementos Conectados | Significado no Padrão |
+| :--- | :--- | :--- | :--- |
+| **Realização de Interface** | Linha tracejada com **triângulo vazado** apontando para a interface | `Carro` e `Moto` $\rightarrow$ `Veiculo`<br>`FiatCronos` $\rightarrow$ `Sedan`<br>`FiatArgo` $\rightarrow$ `Hatch`<br>`FiatPulse` $\rightarrow$ `SUV`<br>`FiatFactory` $\rightarrow$ `MontadoraFactory` | Indica que a classe concreta implementa os métodos definidos pela interface. |
+| **Dependência de Criação (`<<create>>`)** | Linha tracejada com **seta aberta** apontando da fábrica para o produto | `VeiculoFactory` $\rightarrow$ `Carro`, `Moto`<br>`FiatFactory` $\rightarrow$ `FiatCronos`, `FiatArgo`, `FiatPulse`<br>`VolksFactory` $\rightarrow$ `VolksVirtus`, `VolksPolo`, `VolksTCross` | Indica que a fábrica instancia objetos daquela classe concreta específica. |
 
 ---
 
