@@ -11,7 +11,7 @@ Este repositório contém a implementação prática dos padrões de projeto cri
 4. [Parte 2: Abstract Factory](#-parte-2-abstract-factory)
 5. [Parte 3: O Desafio (Inclusão da Categoria SUV)](#-parte-3-o-desafio-inclusão-da-categoria-suv)
 6. [Análise da Parte 3 (Trade-offs e Princípio Aberto/Fechado - OCP)](#-análise-da-parte-3-trade-offs-e-princípio-abertofechado---ocp)
-7. [Diagrama de Classes UML (PlantUML & Mermaid)](#-diagrama-de-classes-uml-plantuml--mermaid)
+7. [Diagrama de Classes UML (Imagem & Código)](#-diagrama-de-classes-uml-imagem--código)
 8. [Como Compilar e Executar](#-como-compilar-e-executar)
    - [Interface Gráfica Java Swing](#1-execução-com-interface-gráfica-swing)
    - [Modo Console](#2-execução-via-terminal-console)
@@ -56,7 +56,8 @@ Atividade/
 │   │   └── SwingApp.java          # Aplicação GUI Swing para testes interativos
 │   │
 │   └── Main.java                  # Classe Cliente (Console & Launcher GUI)
-├── diagrama_classes.puml          # Diagrama de Classes em Linguagem UML (PlantUML)
+├── diagrama_classes.png           # Imagem do Diagrama de Classes UML
+├── diagrama_classes.puml          # Código fonte do Diagrama em Linguagem UML (PlantUML)
 ├── README.md                      # Documentação detalhada e Diagramas de Classe
 └── bin/                           # Arquivos compilados (.class)
 ```
@@ -148,11 +149,17 @@ O mercado automobilístico mudou e todas as montadoras passaram a demandar a fab
 
 ---
 
-## 📊 Diagrama de Classes UML (PlantUML & Mermaid)
+## 📊 Diagrama de Classes UML (Imagem & Código)
 
-O arquivo original do diagrama de classes escrito em notação padrão UML 2.0 (PlantUML) encontra-se disponível no repositório: [diagrama_classes.puml](file:///c:/Users/guilh/Downloads/Atividade/diagrama_classes.puml).
+### 🖼️ Diagrama de Classes (Imagem Oficial)
 
-### 1. Diagrama em Sintaxe PlantUML
+![Diagrama de Classes UML](diagrama_classes.png)
+
+---
+
+### 📝 Código Fonte do Diagrama (Linguagem UML - PlantUML)
+
+O arquivo contendo a sintaxe de modelagem UML encontra-se disponível no projeto: [diagrama_classes.puml](file:///c:/Users/guilh/Downloads/Atividade/diagrama_classes.puml).
 
 ```plantuml
 @startuml Diagrama_de_Classes_UML
@@ -234,104 +241,6 @@ package "abstractfactory" {
 }
 
 @enduml
-```
-
-### 2. Renderização Visual Interativa (Mermaid para GitHub)
-
-```mermaid
-classDiagram
-    %% PARTE 1: FACTORY METHOD
-    class Veiculo {
-        <<interface>>
-        +exibirDetalhes() void
-    }
-    class Carro {
-        +exibirDetalhes() void
-    }
-    class Moto {
-        +exibirDetalhes() void
-    }
-    class VeiculoFactory {
-        +criarVeiculo(tipo: String)$ Veiculo
-    }
-
-    Veiculo <|.. Carro
-    Veiculo <|.. Moto
-    VeiculoFactory ..> Veiculo : instancia
-    VeiculoFactory ..> Carro : cria
-    VeiculoFactory ..> Moto : cria
-
-    %% PARTE 2 & 3: ABSTRACT FACTORY
-    class Sedan {
-        <<interface>>
-        +exibirPortaMalas() void
-    }
-    class Hatch {
-        <<interface>>
-        +exibirConsumo() void
-    }
-    class SUV {
-        <<interface>>
-        +exibirTracao() void
-    }
-
-    class FiatCronos {
-        +exibirPortaMalas() void
-    }
-    class FiatArgo {
-        +exibirConsumo() void
-    }
-    class FiatPulse {
-        +exibirTracao() void
-    }
-
-    class VolksVirtus {
-        +exibirPortaMalas() void
-    }
-    class VolksPolo {
-        +exibirConsumo() void
-    }
-    class VolksTCross {
-        +exibirTracao() void
-    }
-
-    Sedan <|.. FiatCronos
-    Hatch <|.. FiatArgo
-    SUV <|.. FiatPulse
-
-    Sedan <|.. VolksVirtus
-    Hatch <|.. VolksPolo
-    SUV <|.. VolksTCross
-
-    class MontadoraFactory {
-        <<interface>>
-        +criarSedan() Sedan
-        +criarHatch() Hatch
-        +criarSUV() SUV
-    }
-
-    class FiatFactory {
-        +criarSedan() Sedan
-        +criarHatch() Hatch
-        +criarSUV() SUV
-    }
-
-    class VolksFactory {
-        +criarSedan() Sedan
-        +criarHatch() Hatch
-        +criarSUV() SUV
-    }
-
-    MontadoraFactory <|.. FiatFactory
-    MontadoraFactory <|.. VolksFactory
-
-    FiatFactory ..> FiatCronos : cria
-    FiatFactory ..> FiatArgo : cria
-    FiatFactory ..> FiatPulse : cria
-
-    VolksFactory ..> VolksVirtus : cria
-    VolksFactory ..> VolksPolo : cria
-    VolksFactory ..> VolksTCross : cria
 ```
 
 ---
