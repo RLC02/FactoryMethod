@@ -1,0 +1,119 @@
+@startuml Diagrama_de_Classes_Montadora
+
+' ==========================================
+' PARTE 1: FACTORY METHOD
+' ==========================================
+package "factorymethod" {
+    interface Veiculo {
+        + exibirDetalhes() : void
+    }
+
+    class Carro {
+        + exibirDetalhes() : void
+        + toString() : String
+    }
+
+    class Moto {
+        + exibirDetalhes() : void
+        + toString() : String
+    }
+
+    class VeiculoFactory {
+        {static} + criarVeiculo(tipo : String) : Veiculo
+    }
+
+    Veiculo <|.. Carro
+    Veiculo <|.. Moto
+    VeiculoFactory ..> Veiculo : cria
+    VeiculoFactory ..> Carro : instancia
+    VeiculoFactory ..> Moto : instancia
+}
+
+' ==========================================
+' PARTE 2 & 3: ABSTRACT FACTORY
+' ==========================================
+package "abstractfactory" {
+    ' Abstract Products
+    interface Sedan {
+        + exibirPortaMalas() : void
+    }
+
+    interface Hatch {
+        + exibirConsumo() : void
+    }
+
+    interface SUV {
+        + exibirTracao() : void
+    }
+
+    ' Concrete Products Fiat
+    class FiatCronos {
+        + exibirPortaMalas() : void
+    }
+
+    class FiatArgo {
+        + exibirConsumo() : void
+    }
+
+    class FiatPulse {
+        + exibirTracao() : void
+    }
+
+    ' Concrete Products Volkswagen
+    class VolksVirtus {
+        + exibirPortaMalas() : void
+    }
+
+    class VolksPolo {
+        + exibirConsumo() : void
+    }
+
+    class VolksTCross {
+        + exibirTracao() : void
+    }
+
+    ' Realizações dos Produtos
+    Sedan <|.. FiatCronos
+    Hatch <|.. FiatArgo
+    SUV <|.. FiatPulse
+
+    Sedan <|.. VolksVirtus
+    Hatch <|.. VolksPolo
+    SUV <|.. VolksTCross
+
+    ' Abstract Factory Interface
+    interface MontadoraFactory {
+        + criarSedan() : Sedan
+        + criarHatch() : Hatch
+        + criarSUV() : SUV
+    }
+
+    ' Concrete Factories
+    class FiatFactory {
+        + criarSedan() : Sedan
+        + criarHatch() : Hatch
+        + criarSUV() : SUV
+    }
+
+    class VolksFactory {
+        + criarSedan() : Sedan
+        + criarHatch() : Hatch
+        + criarSUV() : SUV
+    }
+
+    ' Realizações da Fábrica
+    MontadoraFactory <|.. FiatFactory
+    MontadoraFactory <|.. VolksFactory
+
+    ' Dependências de Criação Fiat
+    FiatFactory ..> FiatCronos : cria
+    FiatFactory ..> FiatArgo : cria
+    FiatFactory ..> FiatPulse : cria
+
+    ' Dependências de Criação Volks
+    VolksFactory ..> VolksVirtus : cria
+    VolksFactory ..> VolksPolo : cria
+    VolksFactory ..> VolksTCross : cria
+}
+
+@enduml
