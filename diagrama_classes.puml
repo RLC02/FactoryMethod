@@ -1,19 +1,21 @@
-@startuml Diagrama_de_Classes_UML_Oficial
+@startuml Diagrama_de_Classes_UML
 
-' Configurações para notação UML estrita (sem ícones decorativos ou círculos coloridos)
+' Configurações para Estilo Estrito Visual Paradigm / UML 2.0 Padrão
+skinparam style strictuml
 skinparam classAttributeIconSize 0
-skinparam monochrome true
+skinparam backgroundColor #FFFFFF
 skinparam class {
-    BackgroundColor White
-    ArrowColor Black
-    BorderColor Black
+    BackgroundColor #FFFFFF
+    HeaderBackgroundColor #E2EFDA
+    BorderColor #333333
+    FontName Arial
+    FontSize 12
 }
-hide empty members
 
 ' ============================================================================
-' SEÇÃO 1: PATTERN FACTORY METHOD (PARTE 1)
+' PACOTE FACTORY METHOD (PARTE 1)
 ' ============================================================================
-package "factorymethod (Parte 1: Factory Method)" {
+package "factorymethod" {
 
     interface Veiculo <<interface>> {
         + exibirDetalhes() : void
@@ -39,11 +41,11 @@ package "factorymethod (Parte 1: Factory Method)" {
 }
 
 ' ============================================================================
-' SEÇÃO 2: PATTERN ABSTRACT FACTORY (PARTE 2 & PARTE 3)
+' PACOTE ABSTRACT FACTORY (PARTE 2 & PARTE 3)
 ' ============================================================================
-package "abstractfactory (Partes 2 & 3: Abstract Factory)" {
+package "abstractfactory" {
 
-    ' --- INTERFACES DOS PRODUTOS (ABSTRACT PRODUCTS) ---
+    ' Interfaces dos Produtos Abstratos (Abstract Products)
     interface Sedan <<interface>> {
         + exibirPortaMalas() : void
     }
@@ -56,7 +58,7 @@ package "abstractfactory (Partes 2 & 3: Abstract Factory)" {
         + exibirTracao() : void
     }
 
-    ' --- PRODUTOS CONCRETOS: FAMÍLIA FIAT ---
+    ' Classes Concretas da Família Fiat
     class FiatCronos implements Sedan {
         + exibirPortaMalas() : void
     }
@@ -69,7 +71,7 @@ package "abstractfactory (Partes 2 & 3: Abstract Factory)" {
         + exibirTracao() : void
     }
 
-    ' --- PRODUTOS CONCRETOS: FAMÍLIA VOLKSWAGEN ---
+    ' Classes Concretas da Família Volkswagen
     class VolksVirtus implements Sedan {
         + exibirPortaMalas() : void
     }
@@ -82,14 +84,14 @@ package "abstractfactory (Partes 2 & 3: Abstract Factory)" {
         + exibirTracao() : void
     }
 
-    ' --- FÁBRICA ABSTRATA (ABSTRACT FACTORY) ---
+    ' Interface da Fábrica Abstrata (Abstract Factory)
     interface MontadoraFactory <<interface>> {
         + criarSedan() : Sedan
         + criarHatch() : Hatch
         + criarSUV() : SUV
     }
 
-    ' --- FÁBRICAS CONCRETAS (CONCRETE FACTORIES) ---
+    ' Fábricas Concretas (Concrete Factories)
     class FiatFactory implements MontadoraFactory {
         + criarSedan() : Sedan
         + criarHatch() : Hatch
@@ -102,12 +104,12 @@ package "abstractfactory (Partes 2 & 3: Abstract Factory)" {
         + criarSUV() : SUV
     }
 
-    ' --- DEPENDÊNCIAS DE FABRICAÇÃO FIAT ---
+    ' Relações de Criação Fiat
     FiatFactory ..> FiatCronos : <<creates>>
     FiatFactory ..> FiatArgo : <<creates>>
     FiatFactory ..> FiatPulse : <<creates>>
 
-    ' --- DEPENDÊNCIAS DE FABRICAÇÃO VOLKSWAGEN ---
+    ' Relações de Criação Volkswagen
     VolksFactory ..> VolksVirtus : <<creates>>
     VolksFactory ..> VolksPolo : <<creates>>
     VolksFactory ..> VolksTCross : <<creates>>
