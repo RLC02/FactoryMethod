@@ -27,7 +27,7 @@ skinparam interface {
 }
 
 ' ============================================================================
-' PACOTE 1: FACTORY METHOD (PARTE 1)
+' PACOTE 1: FACTORY METHOD
 ' ============================================================================
 package "factorymethod" {
 
@@ -59,7 +59,7 @@ package "factorymethod" {
 }
 
 ' ============================================================================
-' PACOTE 2 & 3: ABSTRACT FACTORY (PARTE 2 E PARTE 3)
+' PACOTE 2: ABSTRACT FACTORY
 ' ============================================================================
 package "abstractfactory" {
 
