@@ -1,13 +1,27 @@
 @startuml Diagrama_de_Classes_UML
 
-' Configurações para Estilo Estrito Visual Paradigm / UML 2.0 Padrão
+' Configurações visuais do PlantUML
 skinparam style strictuml
 skinparam classAttributeIconSize 0
 skinparam backgroundColor #FFFFFF
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #94A3B8
+    FontName Arial
+    FontSize 13
+    FontStyle bold
+}
 skinparam class {
     BackgroundColor #FFFFFF
-    HeaderBackgroundColor #E2EFDA
-    BorderColor #333333
+    HeaderBackgroundColor #E2E8F0
+    BorderColor #475569
+    FontName Arial
+    FontSize 12
+}
+skinparam interface {
+    BackgroundColor #F1F5F9
+    HeaderBackgroundColor #CBD5E1
+    BorderColor #334155
     FontName Arial
     FontSize 12
 }
@@ -32,20 +46,20 @@ package "factorymethod" {
     }
 
     class VeiculoFactory {
-        {static} + criarVeiculo(tipo : String) : Veiculo
+        + criarVeiculo(tipo : String) : Veiculo {static}
     }
 
-    VeiculoFactory ..> Veiculo : <<creates>>
-    VeiculoFactory ..> Carro : <<instantiates>>
-    VeiculoFactory ..> Moto : <<instantiates>>
+    VeiculoFactory ..> Veiculo : <<instancia>>
+    VeiculoFactory ..> Carro : <<cria>>
+    VeiculoFactory ..> Moto : <<cria>>
 }
 
 ' ============================================================================
-' PACOTE ABSTRACT FACTORY (PARTE 2 & PARTE 3)
+' PACOTE ABSTRACT FACTORY (PARTE 2 E PARTE 3)
 ' ============================================================================
 package "abstractfactory" {
 
-    ' Interfaces dos Produtos Abstratos (Abstract Products)
+    ' Abstract Products (Interfaces)
     interface Sedan <<interface>> {
         + exibirPortaMalas() : void
     }
@@ -58,40 +72,46 @@ package "abstractfactory" {
         + exibirTracao() : void
     }
 
-    ' Classes Concretas da Família Fiat
+    ' Concrete Products - Família Fiat
     class FiatCronos implements Sedan {
         + exibirPortaMalas() : void
+        + toString() : String
     }
 
     class FiatArgo implements Hatch {
         + exibirConsumo() : void
+        + toString() : String
     }
 
     class FiatPulse implements SUV {
         + exibirTracao() : void
+        + toString() : String
     }
 
-    ' Classes Concretas da Família Volkswagen
+    ' Concrete Products - Família Volkswagen
     class VolksVirtus implements Sedan {
         + exibirPortaMalas() : void
+        + toString() : String
     }
 
     class VolksPolo implements Hatch {
         + exibirConsumo() : void
+        + toString() : String
     }
 
     class VolksTCross implements SUV {
         + exibirTracao() : void
+        + toString() : String
     }
 
-    ' Interface da Fábrica Abstrata (Abstract Factory)
+    ' Abstract Factory Interface
     interface MontadoraFactory <<interface>> {
         + criarSedan() : Sedan
         + criarHatch() : Hatch
         + criarSUV() : SUV
     }
 
-    ' Fábricas Concretas (Concrete Factories)
+    ' Concrete Factories
     class FiatFactory implements MontadoraFactory {
         + criarSedan() : Sedan
         + criarHatch() : Hatch
@@ -104,15 +124,15 @@ package "abstractfactory" {
         + criarSUV() : SUV
     }
 
-    ' Relações de Criação Fiat
-    FiatFactory ..> FiatCronos : <<creates>>
-    FiatFactory ..> FiatArgo : <<creates>>
-    FiatFactory ..> FiatPulse : <<creates>>
+    ' Relações de Criação da FiatFactory
+    FiatFactory ..> FiatCronos : <<cria>>
+    FiatFactory ..> FiatArgo : <<cria>>
+    FiatFactory ..> FiatPulse : <<cria>>
 
-    ' Relações de Criação Volkswagen
-    VolksFactory ..> VolksVirtus : <<creates>>
-    VolksFactory ..> VolksPolo : <<creates>>
-    VolksFactory ..> VolksTCross : <<creates>>
+    ' Relações de Criação da VolksFactory
+    VolksFactory ..> VolksVirtus : <<cria>>
+    VolksFactory ..> VolksPolo : <<cria>>
+    VolksFactory ..> VolksTCross : <<cria>>
 }
 
 @enduml
