@@ -56,7 +56,6 @@ Atividade/
 │   │   └── SwingApp.java          # Aplicação GUI Swing para testes interativos
 │   │
 │   └── Main.java                  # Classe Cliente (Console & Launcher GUI)
-├── diagrama_classes.png           # Diagrama de Classes UML (Imagem PNG Vatorial)
 ├── diagrama_classes.svg           # Diagrama de Classes UML (Vetor SVG)
 ├── diagrama_classes.puml          # Código fonte do Diagrama em Linguagem UML (PlantUML)
 ├── README.md                      # Documentação detalhada e Diagramas de Classe
@@ -154,9 +153,103 @@ O mercado automobilístico mudou e todas as montadoras passaram a demandar a fab
 
 O diagrama abaixo foi elaborado em conformidade com as especificações da UML 2.0 e a literatura clássica de Padrões de Projeto (Erich Gamma et al. - GoF):
 
-### 🖼️ Exibição do Diagrama de Classes UML
+### 🖼️ Diagrama de Classes UML
 
-![Diagrama de Classes UML](diagrama_classes.png)
+```mermaid
+classDiagram
+    namespace factorymethod {
+        class Veiculo {
+            <<interface>>
+            +exibirDetalhes() void
+        }
+        class Carro {
+            +exibirDetalhes() void
+            +toString() String
+        }
+        class Moto {
+            +exibirDetalhes() void
+            +toString() String
+        }
+        class VeiculoFactory {
+            +criarVeiculo(tipo String)$ Veiculo
+        }
+    }
+
+    Carro ..|> Veiculo
+    Moto ..|> Veiculo
+    VeiculoFactory ..> Carro : <<create>>
+    VeiculoFactory ..> Moto : <<create>>
+
+    namespace abstractfactory {
+        class Sedan {
+            <<interface>>
+            +exibirPortaMalas() void
+        }
+        class Hatch {
+            <<interface>>
+            +exibirConsumo() void
+        }
+        class SUV {
+            <<interface>>
+            +exibirTracao() void
+        }
+        class FiatCronos {
+            +exibirPortaMalas() void
+            +toString() String
+        }
+        class FiatArgo {
+            +exibirConsumo() void
+            +toString() String
+        }
+        class FiatPulse {
+            +exibirTracao() void
+            +toString() String
+        }
+        class VolksVirtus {
+            +exibirPortaMalas() void
+            +toString() String
+        }
+        class VolksPolo {
+            +exibirConsumo() void
+            +toString() String
+        }
+        class VolksTCross {
+            +exibirTracao() void
+            +toString() String
+        }
+        class MontadoraFactory {
+            <<interface>>
+            +criarSedan() Sedan
+            +criarHatch() Hatch
+            +criarSUV() SUV
+        }
+        class FiatFactory {
+            +criarSedan() Sedan
+            +criarHatch() Hatch
+            +criarSUV() SUV
+        }
+        class VolksFactory {
+            +criarSedan() Sedan
+            +criarHatch() Hatch
+            +criarSUV() SUV
+        }
+    }
+
+    FiatCronos ..|> Sedan
+    FiatArgo ..|> Hatch
+    FiatPulse ..|> SUV
+    VolksVirtus ..|> Sedan
+    VolksPolo ..|> Hatch
+    VolksTCross ..|> SUV
+    FiatFactory ..|> MontadoraFactory
+    VolksFactory ..|> MontadoraFactory
+    FiatFactory ..> FiatCronos : <<create>>
+    FiatFactory ..> FiatArgo : <<create>>
+    FiatFactory ..> FiatPulse : <<create>>
+    VolksFactory ..> VolksVirtus : <<create>>
+    VolksFactory ..> VolksPolo : <<create>>
+    VolksFactory ..> VolksTCross : <<create>>
+```
 
 ---
 
