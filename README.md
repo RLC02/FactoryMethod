@@ -308,7 +308,7 @@ java -cp bin Main
 
 ## 👥 Dupla de Alunos
 * **Aluno 1**: Guilherme 
-* **Aluno 2**: Integrante da Dupla
+* **Aluno 2**: Ricardo
 
 ---
 *Atividade desenvolvida para a disciplina de Padrões de Projeto / Engenharia de Software.*
